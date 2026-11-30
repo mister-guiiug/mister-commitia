@@ -7,6 +7,12 @@
       "matchManagers": ["cargo"],
       "matchPackageNames": ["tauri", "tauri-build"],
       "allowedVersions": "<2.13.0"
+    },
+    {
+      "description": "Les paquets npm de Tauri suivent le crate : la CLI refuse un @tauri-apps/api d'une autre version mineure que tauri. Ils restent en 2.12 tant que la règle précédente tient, et se lèvent avec elle.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@tauri-apps/api", "@tauri-apps/cli"],
+      "allowedVersions": "<2.13.0"
     }
   ]
 }
