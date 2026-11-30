@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>mister-guiiug/dev-pwa-config//renovate/default.json"]
+  "extends": ["github>mister-guiiug/dev-pwa-config//renovate/default.json"],
+  "packageRules": [
+    {
+      "description": "Tauri reste en 2.12 : la 2.13 passe à gtk 0.19, alors que tauri-plugin-dialog 2.8.4 (dernière publiée, via rfd 0.17) tient gtk 0.18, et deux paquets ne peuvent pas lier gtk-3 (relevé le 29/11/2026, mister-commitia#38). Lever cette règle quand tauri-plugin-dialog publie une version sur rfd 0.18.",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["tauri", "tauri-build"],
+      "allowedVersions": "<2.13.0"
+    }
+  ]
 }
