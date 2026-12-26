@@ -54,7 +54,11 @@ impl GitEngine {
         let mut out = Vec::new();
         for entry in repo.branches(Some(BranchType::Local))? {
             let (branch, _) = entry?;
-            let name = branch.name()?.unwrap_or("").to_string();
+            // Un nom de branche hors UTF-8 reste vide, comme avant git2 0.22 : `name()`
+            // en fait désormais une erreur, qui viderait toute la liste des branches.
+            let name = std::str::from_utf8(branch.name_bytes()?)
+                .unwrap_or("")
+                .to_string();
             let tip = branch
                 .get()
                 .target()
