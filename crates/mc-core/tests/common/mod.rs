@@ -22,7 +22,7 @@ pub fn sig(t: i64) -> Signature<'static> {
 pub fn init_repo() -> Fixture {
     let dir = tempfile::tempdir().unwrap();
     let mut opts = RepositoryInitOptions::new();
-    opts.initial_head("main");
+    opts.initial_head("main").unwrap();
     let repo = Repository::init_opts(dir.path(), &opts).unwrap();
     {
         let mut cfg = repo.config().unwrap();
