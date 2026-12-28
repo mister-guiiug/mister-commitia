@@ -12,7 +12,7 @@ rusqlite = { version = "0.44.0", features = ["bundled"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 serde-saphyr = "3.2.0"
-thiserror = "2.0.24"
+thiserror = "2.0.27"
 # Dates (module `date`) : time, que Tauri compile déjà avec ces trois fonctionnalités.
 # Remplace chrono, abandonnée par son mainteneur (RUSTSEC-2026-0543).
 time = { version = "0.3.55", features = ["formatting", "parsing", "macros"] }
@@ -28,12 +28,12 @@ keyring = "4.2.0"
 reqwest = { version = "0.13.5", default-features = false, features = ["json", "native-tls", "query"] }
 # timers uniquement : attentes annulables du retry/backoff IA (T11) — le
 # runtime lui-même est fourni par l'appelant (Tauri ou #[tokio::test]).
-tokio = { version = "1.55.0", default-features = false, features = ["time"] }
+tokio = { version = "1.55.1", default-features = false, features = ["time"] }
 
 [dev-dependencies]
 tempfile = "3.27.0"
 proptest = "1.12.0"
-tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "1.55.1", features = ["macros", "rt-multi-thread"] }
 git2 = { version = "0.22.0", default-features = false }
 serde_json = "1.0.157"
 keyring = "4.2.0"
